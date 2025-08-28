@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.CourseMapper">
+
+	<select id="getCoursesList" resultType="DrivingSchool.mapper.dto.courses">
+   		 SELECT * FROM courses
+	</select>
+	
+	<insert id="addCourses" parameterType="DrivingSchool.mapper.dto.courses">
+        INSERT INTO courses (course_id, course_name, description, duration, price)
+		VALUES (#{course_id}, #{course_name}, #{description}, #{duration}, #{price})
+    </insert>
+    
+    <delete id="DeleteCourses" parameterType="java.lang.String">
+        DELETE FROM courses
+        WHERE course_name = #{name}
+    </delete>
+	
+	<select id="checkCourse" parameterType="java.lang.String" resultType="java.lang.Boolean">
+    SELECT EXISTS (
+        SELECT 1 
+        FROM courses 
+        WHERE course_name = #{course_name}
+    )
+	</select>
+	
+	<select id="judgeUser" parameterType="java.lang.String" resultType="java.lang.Boolean">
+    SELECT EXISTS (
+        SELECT 1 
+        FROM instructors 
+        WHERE user_id = #{userid}
+    )
+	</select>
+	
+	<update id="editCourses" parameterType="DrivingSchool.mapper.dto.courses">
+    	UPDATE courses
+    	SET 
+        course_name = #{course_name},
+        description = #{description},
+        duration = #{duration},
+        price = #{price}
+    	WHERE 
+        course_id = #{course_id} 
+	</update>
+	
+	<select id="getAppointmentsinfo" resultType="DrivingSchool.mapper.dto.appointments">
+   		 SELECT * FROM appointments WHERE student_id = #{userid}
+	</select>
+	
+	<insert id="appointmentsCourses" parameterType="DrivingSchool.mapper.dto.appointments">
+        INSERT INTO appointments (appointment_id, student_id, instructor_id, course_id, date, timeSlot, status, item)
+		VALUES (#{appointment_id}, #{student_id}, #{instructor_id}, #{course_id}, #{date}, #{timeSlot}, #{status}, #{item})
+    </insert>
+    
+    <select id="getAppointmentListForCoach" resultType="DrivingSchool.mapper.dto.appointments">
+   		 SELECT * FROM appointments WHERE instructor_id = #{info}
+	</select>
+	
+	<select id="getAppointmentListForStudent" resultType="DrivingSchool.mapper.dto.appointments">
+   		 SELECT * FROM appointments WHERE student_id = #{info}
+	</select>
+	
+	<select id="getCourseNameByid">
+   		 SELECT course_name FROM courses WHERE course_id = #{course_id}
+	</select>
+	
+	<select id="getInstructorName">
+   		 SELECT full_name FROM instructors WHERE instructor_id = #{instructor_id}
+	</select>
+	
+	<select id="getStudentName">
+   		 SELECT full_name FROM students WHERE student_id = #{student_id}
+	</select>
+	
+	<update id="updataAppointmentStatus">
+    	UPDATE appointments
+    	SET 
+        status = #{status}
+    	WHERE 
+        appointment_id = #{codeinfo} 
+	</update>
+	
+	<select id="getAppointments" resultType="DrivingSchool.mapper.dto.appointments">
+   		 SELECT * FROM appointments WHERE appointment_id = #{appointment_id}
+	</select>
+	
+	<select id="getCoursesInfo" resultType="DrivingSchool.mapper.dto.courses">
+   		 SELECT * FROM courses WHERE course_id = #{course_id}
+	</select>
+		
+</mapper>

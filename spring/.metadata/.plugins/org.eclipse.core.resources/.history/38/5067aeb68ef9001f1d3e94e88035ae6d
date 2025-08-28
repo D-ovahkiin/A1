@@ -1,0 +1,48 @@
+package DrivingSchool.Impl;
+
+import java.util.List;
+
+import DrivingSchool.controller.vo.addUser;
+import DrivingSchool.controller.vo.apiResult;
+import DrivingSchool.controller.vo.userInfo;
+import DrivingSchool.mapper.dto.roles;
+import DrivingSchool.service.SystemService;
+
+public class SystemImpl implements SystemService {
+
+	//获取角色列表
+	@Override
+	public List<roles> getRolesInfo() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	//添加新用户
+	@Override
+	public apiResult addNewUser(addUser request) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	//删除用户
+	@Override
+	public apiResult deleteUserById(String modified) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	//编辑用户信息
+	@Override
+	public apiResult EditUserInfo(addUser request) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	//获取用户列表
+	@Override
+	public List<userInfo> getAllUserInfo(String modified) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

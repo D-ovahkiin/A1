@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.LoginMapper">
+
+	<insert id="signup" parameterType="DrivingSchool.mapper.dto.users">
+		INSERT INTO users(user_id, count, password, phone, created_at, role)
+		VALUES (#{user_id}, #{count}, #{password}, #{phone}, #{created_at}, #{role} )
+	</insert>
+
+	<select id="avoidResignup" parameterType="DrivingSchool.mapper.dto.users" resultType="boolean">
+    	SELECT COUNT(*) > 0 FROM users
+   		WHERE count = #{count} OR phone = #{phone}
+	</select>
+	
+	<insert id="updateUserroles" parameterType="DrivingSchool.mapper.dto.userRoles">
+		INSERT INTO userroles(user_id, role_id)
+		VALUES (#{user_id}, #{role_id} )
+	</insert>
+	
+	<select id="loginCheck" resultType="DrivingSchool.mapper.dto.users" parameterType="String">
+    	SELECT * FROM users WHERE count = #{count}
+	</select>
+	
+	<select id="getPermissions" parameterType="String" resultType="String">
+    	SELECT permissions.permission
+    	FROM rolepermissions
+    	INNER JOIN permissions ON rolepermissions.permission_id = permissions.permission_id
+    	WHERE rolepermissions.role_id = #{role_id}
+	</select>
+	
+	<select id="permissions" resultType="String" parameterType="String">
+  	  	SELECT p.permission
+    	FROM permissions p
+    	JOIN rolepermissions rp ON p.permission_id = rp.permission_id
+    	WHERE rp.role_id = #{role}
+	</select>
+
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.CoachMapper">
+
+	<select id="getCoachList" resultType="DrivingSchool.mapper.dto.instructors">
+   		 SELECT * FROM instructors
+	</select>
+	
+	<update id="editCoachInfo" parameterType="DrivingSchool.mapper.dto.instructors">
+    	UPDATE instructors
+    	SET 
+        full_name = #{full_name},
+        experience = #{experience},
+        specialization = #{specialization}
+    	WHERE 
+        instructor_id = #{instructor_id} AND user_id = #{user_id}
+	</update>
+	
+	<delete id="DeleteCoach" parameterType="java.lang.String">
+        DELETE FROM instructors
+        WHERE instructor_id = #{codeinfo}
+    </delete>
+
+	 <select id="checkuserInCoach" parameterType="java.lang.String" resultType="java.lang.Boolean">
+    SELECT EXISTS (
+        SELECT 1 
+        FROM instructors 
+        WHERE user_id = #{userid}
+    )
+	</select>
+	
+	<select id="checkuserInStudent" parameterType="java.lang.String" resultType="java.lang.Boolean">
+    SELECT EXISTS (
+        SELECT 1 
+        FROM students 
+        WHERE user_id = #{userid}
+    )
+	</select>
+	
+	<insert id="addCoach" parameterType="DrivingSchool.mapper.dto.instructors">
+        INSERT INTO instructors (instructor_id, user_id, full_name, experience, specialization)
+		VALUES (#{instructor_id}, #{user_id}, #{full_name}, #{experience}, #{specialization})
+    </insert>
+    
+    <select id="getInstructorInfo" parameterType="java.lang.String" resultType="DrivingSchool.mapper.dto.instructors">
+        SELECT *
+        FROM instructors
+        WHERE user_id = #{userid}
+    </select>
+    
+    <select id="getCoachRecords" parameterType="java.lang.String" resultType="DrivingSchool.mapper.dto.appointments">
+        SELECT *
+        FROM appointments
+        WHERE 
+        instructor_id = #{codeinfo} AND status = #{status}
+    </select>
+    
+    <update id="updataCoachAppointmentStatus">
+    	UPDATE appointments
+    	SET 
+        status = #{status}
+    	WHERE 
+        appointment_id = #{codeinfo} 
+	</update>
+	
+	<select id="getStudentName" resultType="String">
+    SELECT full_name
+    FROM students
+    WHERE user_id = #{student_id}
+	</select>
+    
+    <select id="getCoachName" resultType="String">
+        SELECT full_name
+        FROM instructors
+        WHERE user_id = #{instructor_id}
+    </select>
+    
+     
+    <select id="getcoachid" resultType="String">
+        SELECT instructor_id
+        FROM instructors
+        WHERE user_id = #{userid}
+    </select>
+	
+
+</mapper>

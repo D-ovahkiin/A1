@@ -1,0 +1,11 @@
+package DrivingSchool.mapper.dto;
+
+import lombok.Data;
+
+@Data
+//权限表
+public class permissions {
+	private Integer permission_id; //权限ID
+	private Integer role; //角色
+	private Integer permission; //权限描述
+}

@@ -1,0 +1,13 @@
+package DrivingSchool.mapper.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+//权限表 
+public class permission {
+	private String permission_id; //权限ID
+	private String permission; //权限标签
+	private String name; //权限描述
+}

@@ -1,0 +1,17 @@
+1741591604215	Rename type 'RequestBody'
+1741675280453	Rename type 'info'
+1741675310203	Rename type 'Student_Information'
+1741675362392	Rename package 'DrivingSchool.controller.student'
+1741675733661	Rename type 'CourseController'
+1741675789426	Rename type 'ExanminaitonService'
+1741676104393	Rename type 'Coach'
+1741680742279	Rename type 'StudentInformation'
+1741696576024	Delete element
+1741928449680	Rename type 'ExaminationController'
+1741928470656	Rename type 'ExaminationService'
+1741928486549	Rename type 'ExaminationMapper'
+1741928496056	Rename resource 'ExaminationMapper.xml'
+1741934662499	Rename type 'ExaminationImpl'
+1741937581059	Rename type 'vehiclelist'
+1741941289706	Delete element
+1741956374047	Delete element

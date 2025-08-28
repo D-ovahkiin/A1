@@ -1,0 +1,28 @@
+1739160071472	Rename package 'com.example.demo'
+1739167869597	Rename package 'DrivingSchool.mapper.dto'
+1739187016898	Rename type 'Users'
+1739187032179	Rename type 'examappointments'
+1739187044706	Rename type 'instructorfeedbackhistory'
+1739187066939	Rename type 'instructorFeedbackhistory'
+1739187079783	Rename type 'instructornotificationhistory'
+1739187087989	Rename type 'instructorprofiles'
+1739187101480	Rename type 'instructorvehicleusagehistory'
+1739187114020	Rename type 'rolepermissions'
+1739187121359	Rename type 'studentfeedbackhistory'
+1739187132260	Rename type 'studentnotificationhistory'
+1739187142229	Rename type 'studentpaymenthistory'
+1739187149869	Rename type 'studentprofiles'
+1739187159401	Rename type 'studentvehicleusagehistory'
+1739187166006	Rename type 'trainingrecords'
+1739187172710	Rename type 'userroles'
+1739187200112	Rename type 'vehiclemaintenance'
+1739187208483	Rename type 'vehicleusage'
+1739188776037	Delete element
+1739240328924	Rename type 'UserInfo'
+1739240372400	Rename type 'ApiResult'
+1739240529199	Rename type 'Login'
+1739240695471	Rename package 'DrivingSchool.Impl.system'
+1739240852671	Rename type 'LoginRequest'
+1739263017816	Delete element
+1739263032901	Delete element
+1739263698221	Delete element

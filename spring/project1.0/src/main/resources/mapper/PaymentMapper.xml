@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.PaymentMapper">
+	
+	<select id="getPaymentsList" resultType="DrivingSchool.mapper.dto.payments">
+    	SELECT * FROM payments WHERE user_id = #{userid}
+	</select>
+	
+	<insert id="addPaymentRecord" parameterType="DrivingSchool.mapper.dto.payments">
+        INSERT INTO payments (payment_id, user_id, course_id, amount, payment_date, status, payment_method)
+		VALUES (#{payment_id}, #{user_id}, #{course_id}, #{amount}, #{payment_date}, #{status}, #{payment_method})
+    </insert>
+
+	<insert id="finishPay" parameterType="DrivingSchool.mapper.dto.payments">
+        INSERT INTO payments (payment_id, user_id, idNumber, date, paymentMethod, studentName, classCategory, classType)
+		VALUES (#{payment_id}, #{user_id}, #{idNumber}, #{date}, #{paymentMethod}, #{studentName},  #{classCategory}, #{classType})
+    </insert>
+    
+    <update id="updataPay">
+    	UPDATE payments
+    	SET 
+        status = #{status}
+    	WHERE 
+        payment_id = #{payment_id} 
+	</update>
+
+</mapper>

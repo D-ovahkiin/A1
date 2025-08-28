@@ -1,0 +1,17 @@
+package DrivingSchool.Impl;
+
+import java.util.List;
+
+import DrivingSchool.mapper.dto.roles;
+import DrivingSchool.service.SystemService;
+
+public class SystemImpl implements SystemService {
+
+	//获取角色列表
+	@Override
+	public List<roles> getRolesInfo() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

@@ -1,0 +1,13 @@
+package DrivingSchool.mapper.dto;
+
+import lombok.Data;
+
+@Data
+//教练档案表
+public class instructorProfiles {
+	private String profile_id; //档案ID
+	private String instructor_id; //关联教练表
+	private String certification; //教练证书
+	private String background_check; //背景调查
+	private String emergency_contact; //紧急联系人
+}

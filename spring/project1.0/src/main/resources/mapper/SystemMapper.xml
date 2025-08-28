@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.SystemMapper">
+
+	<select id="getRolesInfo" resultType="DrivingSchool.mapper.dto.roles">
+   		 SELECT * FROM roles
+	</select>
+	
+	<select id="getPermissionsByRoleId" parameterType="java.lang.String" resultType="java.lang.String">
+    	SELECT p.detail
+    	FROM permissions p
+    	JOIN rolepermissions rp ON p.permission_id = rp.permission_id
+   	 	WHERE rp.role_id = #{role_id}
+	</select>
+	
+	<select id="GetPermissions" resultType="DrivingSchool.mapper.dto.permission">
+   		 SELECT * FROM permissions
+	</select>
+	
+	<select id="FindPermissions" resultType="DrivingSchool.mapper.dto.rolePermissions">
+   		 SELECT * FROM rolepermissions WHERE role_id = #{roleid}
+	</select>
+	
+	<delete id="deleteRolePermission" parameterType="java.lang.String">
+        DELETE FROM rolepermissions
+        WHERE role_id = #{editroleId}
+    </delete>
+    
+    <insert id="addRolePermission" parameterType="DrivingSchool.mapper.dto.rolePermissions">
+        INSERT INTO rolepermissions (role_id, permission_id)
+		VALUES (#{role_id}, #{permission_id})
+    </insert>
+    
+     <insert id="addNewRole" parameterType="DrivingSchool.mapper.dto.roles">
+        INSERT INTO roles (role_id, role_name, RoleStatus, roleDesc)
+		VALUES (#{role_id}, #{role_name}, #{RoleStatus}, #{roleDesc})
+    </insert>
+    
+    <delete id="DeleteRole" parameterType="java.lang.String">
+        DELETE FROM roles
+        WHERE role_id = #{role_id}
+    </delete>
+    
+     <update id="upDateRole" parameterType="DrivingSchool.mapper.dto.roles">
+        UPDATE roles
+        SET 
+            role_name = #{role_name},
+            RoleStatus = #{RoleStatus},
+            roleDesc = #{roleDesc}
+        WHERE role_id = #{role_id}
+    </update>
+    
+    <select id="getUserinfo" resultType="DrivingSchool.mapper.dto.users">
+   		 SELECT * FROM users
+	</select>
+	
+	<select id="getRoleName">
+   		 SELECT role_name FROM roles WHERE role_id = #{role_id}
+	</select>
+	
+	<select id="getRoleid">
+   		 SELECT role_id FROM roles WHERE role_name = #{role_name}
+	</select>
+	
+	<update id="updataUserinfo" parameterType="DrivingSchool.mapper.dto.users">
+    UPDATE users
+    SET 
+        count = #{count},
+        username = #{username},
+        role = #{role},
+        phone = #{phone},
+        ID_number = #{ID_number},
+        emergency_contact = #{emergency_contact}
+    WHERE user_id = #{user_id}
+	</update>
+	
+	<update id="updataStudentName">
+    	UPDATE students
+    	SET 
+        full_name = #{editusername}
+    	WHERE user_id = #{userid}
+	</update>
+	
+	<update id="updataCoachName">
+    	UPDATE instructors
+    	SET 
+        full_name = #{editusername}
+    	WHERE user_id = #{userid}
+	</update>
+
+	<delete id="deleteUser" parameterType="java.lang.String">
+        DELETE FROM users
+        WHERE user_id = #{user_id}
+    </delete>
+    
+    <select id="getRoleNameList">
+   		 SELECT role_name FROM roles
+	</select>
+	
+	<insert id="addNewUser" parameterType="DrivingSchool.mapper.dto.users">
+        INSERT INTO users (user_id, count, username, password, role, phone, ID_number, created_at, emergency_contact, image)
+		VALUES (#{user_id}, #{count}, #{username}, #{password}, #{role}, #{phone}, #{ID_number}, #{created_at}, #{emergency_contact}, #{image})
+    </insert>
+    
+   <select id="getPasswordById" parameterType="java.lang.String" resultType="java.lang.String">
+    	SELECT password FROM users WHERE user_id = #{user_id}
+	</select>
+	
+	<update id="updataPassword" parameterType="DrivingSchool.mapper.dto.updataUserPassword">
+    	UPDATE users
+    	SET 
+        password = #{password}
+    	WHERE user_id = #{userid}
+	</update>
+	
+	<delete id="DeleteCoach" parameterType="java.lang.String">
+        DELETE FROM instructors
+        WHERE user_id = #{user_id}
+    </delete>
+    
+    <delete id="DeleteStudent" parameterType="java.lang.String">
+        DELETE FROM students
+        WHERE user_id = #{user_id}
+    </delete>
+    
+    <select id="getUserRole" parameterType="java.lang.String" resultType="java.lang.String">
+    	SELECT role FROM users WHERE user_id = #{userid}
+	</select>
+
+</mapper>

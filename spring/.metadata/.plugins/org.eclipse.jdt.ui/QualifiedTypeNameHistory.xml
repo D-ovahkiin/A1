@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="DrivingSchool.mapper.dto.users"/>
+    <fullyQualifiedTypeName name="DrivingSchool.controller.vo.loginResponse"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.PostMapping"/>
+    <fullyQualifiedTypeName name="DrivingSchool.controller.vo.userInfo"/>
+    <fullyQualifiedTypeName name="DrivingSchool.controller.vo.Requestinfo"/>
+    <fullyQualifiedTypeName name="DrivingSchool.controller.vo.apiResult"/>
+    <fullyQualifiedTypeName name="DrivingSchool.mapper.dto.students"/>
+    <fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+    <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
+    <fullyQualifiedTypeName name="DrivingSchool.components.AES"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+</qualifiedTypeNameHistroy>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.VehicleMapper">
+	<select id="getvehicleList" resultType="DrivingSchool.mapper.dto.vehicles">
+   		 SELECT * FROM vehicles
+	</select>
+	
+	<delete id="deleteVehicle" parameterType="java.lang.String">
+        DELETE FROM vehicles
+        WHERE license_plate = #{codeinfo}
+    </delete>
+    
+    <update id="editVehicle" parameterType="DrivingSchool.mapper.dto.vehicles">
+    	UPDATE vehicles
+    	SET 
+        license_plate = #{license_plate},
+        model = #{model},
+        year = #{year},
+        image = #{image}
+    	WHERE 
+        vehicle_id = #{vehicle_id} 
+	</update>
+	
+	<insert id="addVehicle" parameterType="DrivingSchool.mapper.dto.vehicles">
+        INSERT INTO vehicles (vehicle_id, license_plate, model, year, status, image)
+		VALUES (#{vehicle_id}, #{license_plate}, #{model}, #{year}, #{status}, #{image})
+    </insert>
+    
+    <insert id="appoitmentVehicle" parameterType="DrivingSchool.mapper.dto.vehicleUsage">
+        INSERT INTO vehicleusage (usage_id, vehicle_id, user_id, start_time, end_time)
+		VALUES (#{usage_id}, #{vehicle_id}, #{user_id}, #{start_time}, #{end_time})
+    </insert>
+    
+    <update id="updataVehicleStatus" >
+    	UPDATE vehicles
+    	SET 
+        status = #{status}
+    	WHERE 
+        vehicle_id = #{vehicle_id} 
+	</update>
+    
+    <insert id="maintenanceVehicle" parameterType="DrivingSchool.mapper.dto.vehicleMaintenance">
+        INSERT INTO vehiclemaintenance (maintenance_id, vehicle_id, maintenance_date, description, status)
+		VALUES (#{maintenance_id}, #{vehicle_id}, #{maintenance_date}, #{description}, #{status})
+    </insert>
+    
+    <select id="getHistoryVehicle" resultType="DrivingSchool.mapper.dto.vehicleUsage">
+   		 SELECT * FROM vehicleusage
+	</select>
+	
+	<select id="checkVehicleStatus" parameterType="java.lang.String" >
+    SELECT EXISTS (
+        SELECT 1 
+        FROM vehicles 
+        WHERE vehicle_id = #{vehicle_id}
+    )
+	</select>
+	
+	<select id="getMaintenancelist" resultType="DrivingSchool.mapper.dto.vehicleMaintenance">
+   		 SELECT * FROM vehiclemaintenance
+	</select>
+	
+	<select id="getVehiclesid">
+   		 SELECT vehicle_id FROM vehiclemaintenance WHERE maintenance_id = #{codeinfo} 
+	</select>
+	
+	<delete id="deleteMaintenance" parameterType="java.lang.String">
+        DELETE FROM vehiclemaintenance
+        WHERE maintenance_id = #{codeinfo}
+    </delete>
+    
+    <update id="updataVehicleUser" >
+    	UPDATE vehicles
+    	SET 
+        user = #{userid}
+    	WHERE 
+        vehicle_id = #{vehicle_id} 
+	</update>
+	
+	<update id="deleteVehicleUser" parameterType="java.lang.String">
+    	UPDATE vehicles
+    	SET user = NULL
+    	WHERE vehicle_id = #{codeinfo}
+	</update>
+
+</mapper>

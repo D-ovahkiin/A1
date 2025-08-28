@@ -1,0 +1,5 @@
+package DrivingSchool.mapper.dto;
+
+public class permission {
+
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="DrivingSchool.mapper.UserMapper">
+
+	<select id="getUserRole" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT role
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- 根据 role 查询对应的权限列表 -->
+    <select id="getPermissionsByRole" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT p.permission_id
+        FROM permissions p
+        JOIN rolepermissions rp ON p.permission_id = rp.permission_id
+        WHERE rp.role_id = #{roleId}
+    </select>
+    
+    <select id="getUserInfo" parameterType="java.lang.String" resultType="DrivingSchool.mapper.dto.users">
+        SELECT *
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+	
+
+</mapper>
